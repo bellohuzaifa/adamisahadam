@@ -523,7 +523,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();
  if(!d.name.trim()||!d.subject.trim()||!d.message.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){msg.className='fmsg err';msg.textContent='Fill in every field with a valid email address.';return}
  send.disabled=true;msg.className='fmsg';msg.textContent='Sending…';
  let r,j={};
- try{r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'89926d62-9e9c-4b67-81f4-44b8c85a24a5',subject:'Portfolio: '+d.subject,from_name:d.name+' via portfolio',name:d.name,email:d.email,replyto:d.email,message:d.message})});
+ try{r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'a48385b8-eab7-42ca-a784-264a46ffe88c',subject:'Portfolio: '+d.subject,from_name:d.name+' via portfolio',name:d.name,email:d.email,replyto:d.email,message:d.message})});
   j=await r.json().catch(()=>({}));
  }catch(_){msg.className='fmsg err';msg.textContent='Could not reach the mail service. Check your internet connection, or email adamisahadam33@gmail.com directly.';send.disabled=false;return}
  if(r.ok&&j.success){form.reset();msg.className='fmsg ok';msg.textContent='Message sent. Thank you, I will reply soon.'}
