@@ -223,16 +223,69 @@ dialog[open]{animation:pop .4s cubic-bezier(.2,.8,.2,1)}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pills span{padding:7px 13px;border-radius:99px;background:var(--mist);font-size:14px;font-weight:500}
 
+/* nav cv button */
+.cvbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14.5px;text-decoration:none;transition:transform .25s,box-shadow .25s;flex:none}
+.cvbtn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px var(--ink)}
+.links .mcv{display:none}
+@media(max-width:920px){.cvbtn{display:none}.links .mcv{display:block}}
+
+/* hire */
+.hire{background:#0a0b10;color:#fff;position:relative;overflow:hidden}
+:root[data-theme=dark] .hire{background:var(--surface)}
+.hire-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.hire .lede{color:#b9bfd3}
+.bring{display:grid;gap:18px;margin-top:30px}
+.bring>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.bring i{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center}
+.bring i svg{width:21px;height:21px;fill:none;stroke:#7fe3f5;stroke-width:1.8}
+.bring b{display:block;font-size:16px}
+.bring span{color:#b9bfd3;font-size:15px}
+.hcard{position:relative;overflow:hidden;background:#f3f5f9;color:#0a0b10;border-radius:28px;padding:clamp(26px,4vw,40px);box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.hcard::before{content:"";position:absolute;width:200px;height:200px;right:-70px;top:-80px;border-radius:50%;background:var(--grad);filter:blur(2px);animation:orb 8s ease-in-out infinite}
+@keyframes orb{50%{transform:translate(-18px,16px) scale(1.08)}}
+.hcard>*{position:relative}
+.open{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:#0d7a55;background:#dcf7ec;padding:6px 14px;border-radius:99px}
+.open b{width:8px;height:8px;border-radius:50%;background:#18c98a;animation:ping 2s infinite}
+.hcard h3{font-size:clamp(24px,2.6vw,30px);margin:18px 0 22px;font-weight:800}
+.hcard dt{font-size:13.5px;color:#5c6276;margin-top:18px}
+.hcard dd{margin:4px 0 0;font-weight:600;font-size:16.5px}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.roles span{padding:7px 14px;border-radius:99px;border:1px solid #c9cedb;background:#fff;font-size:14px;font-weight:500;transition:.25s}
+.roles span:hover{border-color:#2445ff;color:#2445ff}
+@media(max-width:860px){.hire-grid{grid-template-columns:1fr}}
+
 /* contact */
-.contact{background:radial-gradient(80% 120% at 0% 0%,rgba(36,69,255,.55),transparent 60%),radial-gradient(70% 100% at 100% 100%,rgba(0,180,216,.35),transparent 60%),#0a0b10;border:1px solid var(--line);color:#fff;border-radius:32px;padding:clamp(32px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.contact .lede{color:#c3c9dc}
-.cl{display:grid;gap:12px}
-.cl a{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.08);text-decoration:none;transition:background .25s,transform .25s}
-.cl a:hover{background:rgba(255,255,255,.16);transform:translateX(4px)}
-.cl svg{width:22px;height:22px;fill:#fff;flex:none}
-.cl small{display:block;opacity:.7;font-size:13px}
-.cl b{font-weight:600;overflow-wrap:anywhere}
-@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.cgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,48px);align-items:start;margin-top:40px}
+.ccards{display:grid;gap:12px}
+.cc{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:border-color .3s,transform .3s,box-shadow .3s}
+a.cc:hover{border-color:var(--royal);transform:translateY(-3px);box-shadow:var(--shadow)}
+.cc i{width:48px;height:48px;border-radius:14px;background:var(--grad);display:grid;place-items:center}
+.cc i svg{width:21px;height:21px;fill:#fff}
+.cc b{display:block;font-size:16px}
+.cc span{display:block;color:var(--soft);font-size:14.5px;overflow-wrap:anywhere}
+.cc .go{width:20px;height:20px;fill:none;stroke:var(--soft);stroke-width:2;transition:transform .3s}
+a.cc:hover .go{transform:translate(3px,-3px);stroke:var(--royal)}
+.copy{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13.5px Figtree,system-ui,sans-serif;cursor:pointer}
+.copy:hover{border-color:var(--royal)}
+.more{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.more a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);transition:.25s}
+.more a:hover{background:var(--grad);border-color:transparent}
+.more svg{width:18px;height:18px;fill:var(--ink)}.more a:hover svg{fill:#fff}
+.form{background:#0a0b10;color:#fff;border-radius:28px;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;border:1px solid var(--line)}
+:root[data-theme=dark] .form{background:var(--surface)}
+.form label{display:grid;gap:8px;font-weight:600;font-size:14.5px}
+.form .full{grid-column:1/-1}
+.form input,.form textarea{width:100%;font:16px Figtree,system-ui,sans-serif;color:#fff;background:#1b1d26;border:1.5px solid transparent;border-radius:14px;padding:13px 15px;transition:border-color .25s,background .25s}
+.form textarea{min-height:150px;resize:vertical}
+.form input::placeholder,.form textarea::placeholder{color:#7d8296}
+.form input:focus,.form textarea:focus{outline:none;border-color:#5c7bff;background:#20232e}
+.hp{position:absolute;left:-9999px}
+.send{justify-self:start;border:0;font-family:inherit}
+.send[disabled]{opacity:.6;cursor:wait}
+.fmsg{grid-column:1/-1;font-size:14.5px;min-height:1.5em;margin:0}
+.fmsg.ok{color:#5ee0a8}.fmsg.err{color:#ff8a8a}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.form{grid-template-columns:1fr}}
 footer{padding:36px max(5vw,18px);text-align:center;color:var(--soft);font-size:14px}
 
 /* reveal */
@@ -247,8 +300,9 @@ footer{padding:36px max(5vw,18px);text-align:center;color:var(--soft);font-size:
 <nav id="nav">
  <a class="brand" href="#top"><i>AIA</i>Adam Isah Adam</a>
  <div class="links" id="links">
-  <a href="#about">About</a><a href="#research">Research</a><a href="#awards">Awards</a><a href="#journey">Journey</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+  <a href="#about">About</a><a href="#research">Research</a><a href="#hire">Hire me</a><a href="#awards">Awards</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a><a class="mcv" href="cv/Adam_Isah_Adam_CV.pdf" download>Download CV</a>
  </div>
+ <a class="cvbtn" href="cv/Adam_Isah_Adam_CV.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download CV</a>
  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  <button class="toggle" id="theme" aria-label="Switch between light and dark mode"><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2"/></svg><span></span></button>
 </nav>
@@ -262,7 +316,7 @@ footer{padding:36px max(5vw,18px);text-align:center;color:var(--soft);font-size:
    <p class="role fade">Computer systems engineer and AI researcher building machine learning tools for healthcare diagnostics.</p>
    <div class="ctas fade">
     <a class="btn pri" href="#research">See my research</a>
-    <a class="btn gho" href="https://breast-cancer-classification-snowy.vercel.app/" target="_blank" rel="noopener">Try my breast cancer app</a>
+    <a class="btn gho" href="cv/Adam_Isah_Adam_CV.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download CV</a>
    </div>
    <div class="wins fade">
     <div><b>1st</b><span>Global Huawei ICT Competition, China</span></div>
@@ -361,14 +415,50 @@ footer{padding:36px max(5vw,18px);text-align:center;color:var(--soft);font-size:
  </div>
 </section>
 
-<section class="band" id="contact" style="padding-top:0">
- <div class="wrap contact rv">
-  <div>
-   <h2>Let's work together.</h2>
-   <p class="lede">I welcome conversations about PhD positions, research collaborations and IT projects through my company, AIA Integrated Solution.</p>
-   <p class="lede">Roni, Jigawa State, Nigeria · Lucknow, India</p>
+<section class="band hire" id="hire">
+ <div class="wrap hire-grid">
+  <div class="rv">
+   <h2>Ready for my next role.</h2>
+   <p class="lede">I am looking for a PhD position or a research or technical role where I can apply machine learning to real problems, especially in healthcare.</p>
+   <div class="bring">
+    <div><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9.5C1.5 7 4.5 3.5 8 4.5c1.7.5 3 2 4 3.5 1-1.5 2.3-3 4-3.5 3.5-1 6.5 2.5 5 7-2 5-9 9.5-9 9.5z"/></svg></i><div><b>Award-winning applied ML</b><span>Breast cancer classifier that took 1st place at the Global Huawei ICT Competition, with the manuscript accepted for publication.</span></div></div>
+    <div><i><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></i><div><b>Systems and data experience</b><span>Hardware and software engineering, networking, and data management on a national social-programme platform.</span></div></div>
+    <div><i><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></i><div><b>Teaching and leadership</b><span>Seven years in the classroom and fourteen student and community leadership roles.</span></div></div>
+   </div>
   </div>
-  <div class="cl" id="contacts"></div>
+  <div class="hcard rv">
+   <span class="open"><b></b>Open to opportunities</span>
+   <h3>Available for research and technical roles.</h3>
+   <dl style="margin:0">
+    <dt>Roles I'm looking for</dt>
+    <dd class="roles"><span>PhD Researcher (AI/ML)</span><span>Research Assistant</span><span>Machine Learning Engineer</span><span>Data Analyst</span><span>Teaching Assistant</span><span>IT &amp; Systems Engineer</span></dd>
+    <dt>Work arrangement</dt><dd>Remote, hybrid or on-site</dd>
+    <dt>Based in</dt><dd>Roni, Jigawa State, Nigeria · Lucknow, India</dd>
+    <dt>Languages</dt><dd>English (fluent) · Hausa (native) · Arabic (proficient)</dd>
+   </dl>
+   <div class="ctas" style="margin-top:26px"><a class="btn pri" href="#contact">Get in touch</a><a class="btn" style="border-color:#0a0b10;color:#0a0b10" href="cv/Adam_Isah_Adam_CV.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download CV</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="contact">
+ <div class="wrap">
+  <div class="rv">
+   <h2>Let's work together.</h2>
+   <p class="lede">Have a PhD position, research collaboration or project in mind? Send a message and it comes straight to my inbox, or reach me on WhatsApp.</p>
+  </div>
+  <div class="cgrid">
+   <div class="ccards rv" id="ccards"></div>
+   <form class="form rv" id="form" novalidate>
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+    <label class="full">Subject<input name="subject" placeholder="e.g. PhD position in medical AI" required></label>
+    <label class="full">Message<textarea name="message" required></textarea></label>
+    <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn pri send" type="submit" id="send">Send message <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+    <p class="fmsg" id="fmsg" role="status" aria-live="polite"></p>
+   </form>
+  </div>
  </div>
 </section>
 
@@ -416,7 +506,28 @@ const social=[
  ['x','X','https://x.com/AdamIsahroni','@AdamIsahroni'],
  ['ig','Instagram','https://www.instagram.com/adam.isah.adam','@adam.isah.adam']];
 $('#socials').innerHTML=social.map(([k,n,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}">${svg(k)}</a>`).join('');
-$('#contacts').innerHTML=social.slice(0,5).concat(social.slice(5)).map(([k,n,u,h])=>`<a href="${u}" target="_blank" rel="noopener">${svg(k)}<div><small>${n}</small><b>${h}</b></div></a>`).join('');
+const go='<svg class="go" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const pin='<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>';
+$('#ccards').innerHTML=`<div class="cc"><i>${svg('mail')}</i><div><b>Email</b><span>adamisahadam33@gmail.com</span></div><button class="copy" id="copy" type="button">Copy</button></div>
+<a class="cc" href="https://wa.me/2348036720087" target="_blank" rel="noopener"><i>${svg('wa')}</i><div><b>WhatsApp</b><span>+234 803 672 0087</span></div>${go}</a>
+<a class="cc" href="https://www.linkedin.com/in/adam-isah-adam-8413b5312" target="_blank" rel="noopener"><i>${svg('li')}</i><div><b>LinkedIn</b><span>Connect professionally</span></div>${go}</a>
+<a class="cc" href="https://www.researchgate.net/profile/Adam-Adam-42" target="_blank" rel="noopener"><i>${svg('rg')}</i><div><b>ResearchGate</b><span>Read my research</span></div>${go}</a>
+<div class="cc"><i><svg viewBox="0 0 24 24">${pin}</svg></i><div><b>Location</b><span>Roni, Jigawa State, Nigeria · Lucknow, India</span></div></div>
+<div class="more">${social.filter(x=>['gh','fb','x','ig'].includes(x[0])).map(([k,n,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}">${svg(k)}</a>`).join('')}</div>`;
+$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('adamisahadam33@gmail.com');b.textContent='Copied'}catch(_){b.textContent='Select & copy'}setTimeout(()=>b.textContent='Copy',2200)});
+/* contact form: delivered to Adam's inbox through FormSubmit */
+const form=$('#form'),msg=$('#fmsg'),send=$('#send');
+form.addEventListener('submit',async e=>{e.preventDefault();
+ const d=Object.fromEntries(new FormData(form));
+ if(d._honey)return;
+ if(!d.name.trim()||!d.subject.trim()||!d.message.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){msg.className='fmsg err';msg.textContent='Fill in every field with a valid email address.';return}
+ send.disabled=true;msg.className='fmsg';msg.textContent='Sending…';
+ try{const r=await fetch('https://formsubmit.co/ajax/adamisahadam33@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:d.name,email:d.email,_replyto:d.email,_subject:'Portfolio: '+d.subject,subject:d.subject,message:d.message,_template:'table'})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.success==='false'||j.success===false)throw 0;
+  form.reset();msg.className='fmsg ok';msg.textContent='Message sent. Thank you, I will reply soon.';
+ }catch(_){msg.className='fmsg err';msg.textContent='The message could not be sent. Email adamisahadam33@gmail.com or use WhatsApp instead.'}
+ send.disabled=false});
 
 /* marquee */
 const hl=['1st Position, Global Huawei ICT Competition','Best Paper Presentation Award','Champion, AI for Bharat Ultimate AI Challenge','Manuscript accepted for publication','Lifetime Member, AMIEE','Founder, AIA Integrated Solution'];
