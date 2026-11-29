@@ -515,18 +515,19 @@ $('#ccards').innerHTML=`<div class="cc"><i>${svg('mail')}</i><div><b>Email</b><s
 <div class="cc"><i><svg viewBox="0 0 24 24">${pin}</svg></i><div><b>Location</b><span>Roni, Jigawa State, Nigeria · Lucknow, India</span></div></div>
 <div class="more">${social.filter(x=>['gh','fb','x','ig'].includes(x[0])).map(([k,n,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}">${svg(k)}</a>`).join('')}</div>`;
 $('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('adamisahadam33@gmail.com');b.textContent='Copied'}catch(_){b.textContent='Select & copy'}setTimeout(()=>b.textContent='Copy',2200)});
-/* contact form: delivered to Adam's inbox through FormSubmit */
+/* contact form: delivered to Adam's inbox through Web3Forms */
 const form=$('#form'),msg=$('#fmsg'),send=$('#send');
 form.addEventListener('submit',async e=>{e.preventDefault();
  const d=Object.fromEntries(new FormData(form));
  if(d._honey)return;
  if(!d.name.trim()||!d.subject.trim()||!d.message.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){msg.className='fmsg err';msg.textContent='Fill in every field with a valid email address.';return}
  send.disabled=true;msg.className='fmsg';msg.textContent='Sending…';
- try{const r=await fetch('https://formsubmit.co/ajax/adamisahadam33@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:d.name,email:d.email,_replyto:d.email,_subject:'Portfolio: '+d.subject,subject:d.subject,message:d.message,_template:'table'})});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok||j.success==='false'||j.success===false)throw 0;
-  form.reset();msg.className='fmsg ok';msg.textContent='Message sent. Thank you, I will reply soon.';
- }catch(_){msg.className='fmsg err';msg.textContent='The message could not be sent. Email adamisahadam33@gmail.com or use WhatsApp instead.'}
+ let r,j={};
+ try{r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'89926d62-9e9c-4b67-81f4-44b8c85a24a5',subject:'Portfolio: '+d.subject,from_name:d.name+' via portfolio',name:d.name,email:d.email,replyto:d.email,message:d.message})});
+  j=await r.json().catch(()=>({}));
+ }catch(_){msg.className='fmsg err';msg.textContent='Could not reach the mail service. Check your internet connection, or email adamisahadam33@gmail.com directly.';send.disabled=false;return}
+ if(r.ok&&j.success){form.reset();msg.className='fmsg ok';msg.textContent='Message sent. Thank you, I will reply soon.'}
+ else{msg.className='fmsg err';msg.textContent='The message could not be sent'+(j.message?': '+j.message:'.')+' Email adamisahadam33@gmail.com or use WhatsApp instead.'}
  send.disabled=false});
 
 /* marquee */
