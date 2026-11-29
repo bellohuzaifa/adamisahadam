@@ -280,7 +280,10 @@ a.cc:hover .go{transform:translate(3px,-3px);stroke:var(--royal)}
 .form input::placeholder,.form textarea::placeholder{color:#7d8296}
 .form input:focus,.form textarea:focus{outline:none;border-color:#5c7bff;background:#20232e}
 .hp{position:absolute;left:-9999px}
-.send{justify-self:start;border:0;font-family:inherit}
+.send{border:0;font-family:inherit}
+.sendrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.alt{background:none;border:0;color:#9fb2ff;font:600 14.5px Figtree,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px}
+.alt:hover{color:#fff}
 .send[disabled]{opacity:.6;cursor:wait}
 .fmsg{grid-column:1/-1;font-size:14.5px;min-height:1.5em;margin:0}
 .fmsg.ok{color:#5ee0a8}.fmsg.err{color:#ff8a8a}
@@ -445,7 +448,7 @@ footer{padding:36px max(5vw,18px);text-align:center;color:var(--soft);font-size:
  <div class="wrap">
   <div class="rv">
    <h2>Let's work together.</h2>
-   <p class="lede">Have a PhD position, research collaboration or project in mind? Send a message and it comes straight to my inbox, or reach me on WhatsApp.</p>
+   <p class="lede">Have a PhD position, research collaboration or project in mind? Write your message below and send it to my inbox from your email, or straight to my WhatsApp.</p>
   </div>
   <div class="cgrid">
    <div class="ccards rv" id="ccards"></div>
@@ -454,8 +457,11 @@ footer{padding:36px max(5vw,18px);text-align:center;color:var(--soft);font-size:
     <label>Your email<input name="email" type="email" autocomplete="email" required></label>
     <label class="full">Subject<input name="subject" placeholder="e.g. PhD position in medical AI" required></label>
     <label class="full">Message<textarea name="message" required></textarea></label>
-    <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="btn pri send" type="submit" id="send">Send message <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+        <div class="full sendrow">
+     <button class="btn pri send" type="submit" id="send">Send message <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+     <button class="alt" type="button" id="wa">Send on WhatsApp</button>
+     <button class="alt" type="button" id="mail">Use my email app</button>
+    </div>
     <p class="fmsg" id="fmsg" role="status" aria-live="polite"></p>
    </form>
   </div>
@@ -515,20 +521,23 @@ $('#ccards').innerHTML=`<div class="cc"><i>${svg('mail')}</i><div><b>Email</b><s
 <div class="cc"><i><svg viewBox="0 0 24 24">${pin}</svg></i><div><b>Location</b><span>Roni, Jigawa State, Nigeria · Lucknow, India</span></div></div>
 <div class="more">${social.filter(x=>['gh','fb','x','ig'].includes(x[0])).map(([k,n,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}">${svg(k)}</a>`).join('')}</div>`;
 $('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('adamisahadam33@gmail.com');b.textContent='Copied'}catch(_){b.textContent='Select & copy'}setTimeout(()=>b.textContent='Copy',2200)});
-/* contact form: delivered to Adam's inbox through Web3Forms */
-const form=$('#form'),msg=$('#fmsg'),send=$('#send');
-form.addEventListener('submit',async e=>{e.preventDefault();
- const d=Object.fromEntries(new FormData(form));
- if(d._honey)return;
- if(!d.name.trim()||!d.subject.trim()||!d.message.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){msg.className='fmsg err';msg.textContent='Fill in every field with a valid email address.';return}
- send.disabled=true;msg.className='fmsg';msg.textContent='Sending…';
- let r,j={};
- try{r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'a48385b8-eab7-42ca-a784-264a46ffe88c',subject:'Portfolio: '+d.subject,from_name:d.name+' via portfolio',name:d.name,email:d.email,replyto:d.email,message:d.message})});
-  j=await r.json().catch(()=>({}));
- }catch(_){msg.className='fmsg err';msg.textContent='Could not reach the mail service. Check your internet connection, or email adamisahadam33@gmail.com directly.';send.disabled=false;return}
- if(r.ok&&j.success){form.reset();msg.className='fmsg ok';msg.textContent='Message sent. Thank you, I will reply soon.'}
- else{msg.className='fmsg err';msg.textContent='The message could not be sent'+(j.message?': '+j.message:'.')+' Email adamisahadam33@gmail.com or use WhatsApp instead.'}
- send.disabled=false});
+/* contact form: opens the visitor's email (or WhatsApp) with the message ready, addressed to Adam */
+const TO='adamisahadam33@gmail.com',WA='2348036720087';
+const form=$('#form'),msg=$('#fmsg');
+const read=()=>{const d=Object.fromEntries(new FormData(form));
+ if(!d.name.trim()||!d.subject.trim()||!d.message.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){msg.className='fmsg err';msg.textContent='Fill in every field with a valid email address.';return null}
+ return{sub:'Portfolio: '+d.subject.trim(),body:d.message.trim()+'\n\n— '+d.name.trim()+' ('+d.email.trim()+')'}};
+form.addEventListener('submit',e=>{e.preventDefault();const m=read();if(!m)return;
+ const mobile=matchMedia('(pointer: coarse)').matches;
+ if(mobile){location.href=`mailto:${TO}?subject=${encodeURIComponent(m.sub)}&body=${encodeURIComponent(m.body)}`}
+ else{window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${TO}&su=${encodeURIComponent(m.sub)}&body=${encodeURIComponent(m.body)}`,'_blank','noopener')}
+ msg.className='fmsg ok';msg.textContent='Your message is ready in a new window. Press Send there to deliver it to '+TO+'.'});
+$('#wa').addEventListener('click',()=>{const m=read();if(!m)return;
+ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m.sub+'\n\n'+m.body)}`,'_blank','noopener');
+ msg.className='fmsg ok';msg.textContent='WhatsApp opened with your message. Press Send there.'});
+$('#mail').addEventListener('click',()=>{const m=read();if(!m)return;
+ location.href=`mailto:${TO}?subject=${encodeURIComponent(m.sub)}&body=${encodeURIComponent(m.body)}`;
+ msg.className='fmsg ok';msg.textContent='Your email app opened with the message ready. Press Send there.'});
 
 /* marquee */
 const hl=['1st Position, Global Huawei ICT Competition','Best Paper Presentation Award','Champion, AI for Bharat Ultimate AI Challenge','Manuscript accepted for publication','Lifetime Member, AMIEE','Founder, AIA Integrated Solution'];
